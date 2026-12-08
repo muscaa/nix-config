@@ -1,17 +1,17 @@
 { inputs, ... }:
 {
-  imports = [
-    inputs.mt7927.nixosModules.default
-  ];
+  # imports = [
+  #   inputs.mt7927.nixosModules.default
+  # ];
 
   # fix boot hang due to partially supported bluetooth driver
   hardware.bluetooth.enable = false;
-  hardware.mediatek-mt7927 = {
-    enable = true;
-    enableWifi = true;
-    enableBluetooth = false;
-    disableAspm = true;
-  };
+  # hardware.mediatek-mt7927 = {
+  #   enable = true;
+  #   enableWifi = true;
+  #   enableBluetooth = false;
+  #   disableAspm = true;
+  # };
 
   # fix mouse scroll not working in games?
   environment.etc."libinput/local-overrides.quirks".text = ''

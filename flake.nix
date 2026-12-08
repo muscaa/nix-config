@@ -12,7 +12,7 @@
     wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
 
     # system
-    mt7927.url = "github:cmspam/mt7927-nixos";
+    # mt7927.url = "github:cmspam/mt7927-nixos";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
