@@ -5,7 +5,7 @@
   # ];
 
   # fix boot hang due to partially supported bluetooth driver
-  hardware.bluetooth.enable = false;
+  # hardware.bluetooth.enable = false;
   # hardware.mediatek-mt7927 = {
   #   enable = true;
   #   enableWifi = true;
