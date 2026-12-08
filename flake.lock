@@ -36,11 +36,11 @@
     "mediatek-mt7927-dkms": {
       "flake": false,
       "locked": {
-        "lastModified": 1795221816,
-        "narHash": "sha256-sp/T7DMNVt1zC3MS28nl1tMp8e6Yq1RW6/FVAtI/0HU=",
+        "lastModified": 1793207087,
+        "narHash": "sha256-WXvJ50SF5L36eIbLPy7s8LmgslcE5KmfkFNLnBJFhaI=",
         "owner": "jetm",
         "repo": "mediatek-mt7927-dkms",
-        "rev": "6e46c92d0d6aed286c493d69ea6c14bce9b9c11d",
+        "rev": "5467fd1237391e8b76625c0fd6fad3285d7ff930",
         "type": "github"
       },
       "original": {
@@ -55,11 +55,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796256199,
-        "narHash": "sha256-xmQ+wQbYk1mashTpAMO8f4n9dGHoWwmV80YY8o1Unho=",
+        "lastModified": 1794506383,
+        "narHash": "sha256-C+hAOl9GxkvNKTfp/k4/y6mBIDnZ8gaQ/hIuGY83hto=",
         "owner": "cmspam",
         "repo": "mt7927-nixos",
-        "rev": "cfbfb8acc078956d6771538d3e0c703cdd4f3dae",
+        "rev": "41495373f58bbd7617613aab720eab808f81dde7",
         "type": "github"
       },
       "original": {
