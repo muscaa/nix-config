@@ -1,5 +1,6 @@
 import subprocess
 import typer
+import os
 
 rig = typer.Typer(
     name="rig",
@@ -18,9 +19,17 @@ def rebuild():
 
 @nix.command()
 def update():
+    token = subprocess.run(
+        ["gh", "auth", "token"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+
+    env = os.environ.copy()
+    env["NIX_CONFIG"] = f"access-tokens = github.com={token}"
+
     subprocess.run(
-        ['NIX_CONFIG="access-tokens = github.com=$(gh auth token)"', "nix", "flake", "update"],
-        check=True,
+        ["nix", "flake", "update"],
+        env=env, check=True,
     )
 
 @nix.command()
