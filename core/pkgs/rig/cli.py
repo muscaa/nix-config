@@ -19,7 +19,7 @@ def rebuild():
 @nix.command()
 def update():
     subprocess.run(
-        ["sudo", "nix", "flake", "update"],
+        ['NIX_CONFIG="access-tokens = github.com=$(gh auth token)"', "nix", "flake", "update"],
         check=True,
     )
 
