@@ -12,9 +12,6 @@
     # terminal
     kitty
 
-    # file explorer
-    nautilus
-
     # ide
     vscode
 
