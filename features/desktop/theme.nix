@@ -60,6 +60,7 @@ in
 {
   environment.systemPackages = [
     pkgs.whitesur-icon-theme
+    pkgs.gnome-themes-extra
     cursors
   ];
 
@@ -82,6 +83,8 @@ in
     profiles.user.databases = [
       {
         settings."org/gnome/desktop/interface" = {
+          color-scheme = "prefer-dark";
+          gtk-theme = "Adwaita-dark";
           icon-theme = iconTheme;
           cursor-theme = cursorTheme;
           cursor-size = lib.gvariant.mkInt32 cursorSize;
@@ -93,12 +96,14 @@ in
   environment.etc = {
     "xdg/gtk-3.0/settings.ini".text = ''
       [Settings]
+      gtk-application-prefer-dark-theme=1
       gtk-icon-theme-name=${iconTheme}
       gtk-cursor-theme-name=${cursorTheme}
       gtk-cursor-theme-size=${toString cursorSize}
     '';
     "xdg/gtk-4.0/settings.ini".text = ''
       [Settings]
+      gtk-application-prefer-dark-theme=1
       gtk-icon-theme-name=${iconTheme}
       gtk-cursor-theme-name=${cursorTheme}
       gtk-cursor-theme-size=${toString cursorSize}
