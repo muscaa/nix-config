@@ -24,7 +24,7 @@
     "steam"
     "sunshine"
     "prismlauncher"
-    "r2modman"
+    "gale"
   ];
 
   rig.system = "x86_64-linux";
