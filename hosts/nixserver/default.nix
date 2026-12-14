@@ -11,6 +11,7 @@
     # tools
     "zsh"
     "docker"
+    "portainer"
     "git"
 
     # apps

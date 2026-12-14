@@ -1,6 +1,9 @@
 { pkgs, ... }:
 {
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    autoPrune.enable = true;
+  };
 
   environment.systemPackages = with pkgs; [
     docker-compose
