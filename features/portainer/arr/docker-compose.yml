@@ -41,21 +41,6 @@ services:
     ports:
       - "7878:7878"
 
-  qbittorrent:
-    <<: *common
-    image: lscr.io/linuxserver/qbittorrent:latest
-    container_name: qbittorrent
-    environment:
-      <<: *env
-      WEBUI_PORT: 8080
-    volumes:
-      - /home/musca/Server/arr/qbittorrent:/config
-      - /home/musca/Server/arr/data/torrents:/data/torrents
-    ports:
-      - "8080:8080"
-      - "6881:6881"
-      - "6881:6881/udp"
-
   seerr:
     image: seerr/seerr:latest
     container_name: seerr
@@ -67,5 +52,3 @@ services:
       - /home/musca/Server/arr/seerr:/app/config
     ports:
       - "5055:5055"
-    extra_hosts:
-      - "host.docker.internal:host-gateway" # to reach Jellyfin in the other stack

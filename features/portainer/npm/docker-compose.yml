@@ -6,11 +6,9 @@ services:
     environment:
       TZ: ${TZ:-Europe/Bucharest}
     ports:
-      - "80:80" # HTTP + Let's Encrypt challenges
-      - "443:443" # HTTPS
-      - "81:81" # admin UI (LAN only, never forward this)
+      - "80:80"
+      - "443:443"
+      - "81:81"
     volumes:
       - /home/musca/Server/npm/data:/data
       - /home/musca/Server/npm/letsencrypt:/etc/letsencrypt
-    extra_hosts:
-      - "host.docker.internal:host-gateway" # reach services in other stacks

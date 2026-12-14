@@ -13,7 +13,7 @@ services:
     volumes:
       - /home/musca/Server/homepage/public:/app/config
     ports:
-      - "3000:3000"
+      - "3150:3000"
 
   homepage-private:
     <<: *homepage
@@ -25,4 +25,4 @@ services:
     volumes:
       - /home/musca/Server/homepage/private:/app/config
     ports:
-      - "3001:3000"
+      - "3151:3000"
