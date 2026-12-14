@@ -33,6 +33,7 @@ in
 {
   nixos = lib.genAttrs [
     "nixos"
+    "nixserver"
   ] mkNixos;
 
   # darwin = lib.genAttrs [
