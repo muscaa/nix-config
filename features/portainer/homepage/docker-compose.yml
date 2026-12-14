@@ -1,0 +1,28 @@
+x-homepage: &homepage
+  image: ghcr.io/gethomepage/homepage:latest
+  restart: unless-stopped
+
+services:
+  homepage-public:
+    <<: *homepage
+    container_name: homepage-public
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: ${PUBLIC_HOSTS:?set PUBLIC_HOSTS}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-100}
+    volumes:
+      - /home/musca/Server/homepage/public:/app/config
+    ports:
+      - "3000:3000"
+
+  homepage-private:
+    <<: *homepage
+    container_name: homepage-private
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: ${PRIVATE_HOSTS:?set PRIVATE_HOSTS}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-100}
+    volumes:
+      - /home/musca/Server/homepage/private:/app/config
+    ports:
+      - "3001:3000"

@@ -1,0 +1,16 @@
+services:
+  npm:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: npm
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Bucharest}
+    ports:
+      - "80:80" # HTTP + Let's Encrypt challenges
+      - "443:443" # HTTPS
+      - "81:81" # admin UI (LAN only, never forward this)
+    volumes:
+      - /home/musca/Server/npm/data:/data
+      - /home/musca/Server/npm/letsencrypt:/etc/letsencrypt
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # reach services in other stacks

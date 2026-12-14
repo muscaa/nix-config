@@ -1,0 +1,71 @@
+x-common: &common
+  restart: unless-stopped
+  environment: &env
+    PUID: ${PUID:-1000}
+    PGID: ${PGID:-100}
+    TZ: ${TZ:-Europe/Bucharest}
+
+services:
+  prowlarr:
+    <<: *common
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    volumes:
+      - /home/musca/Server/arr/prowlarr:/config
+    ports:
+      - "9696:9696"
+
+  byparr:
+    image: ghcr.io/thephaseless/byparr:latest
+    container_name: byparr
+    restart: unless-stopped
+    # no published port: only Prowlarr needs it, at http://byparr:8191
+
+  sonarr:
+    <<: *common
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    volumes:
+      - /home/musca/Server/arr/sonarr:/config
+      - /home/musca/Server/arr/data:/data
+    ports:
+      - "8989:8989"
+
+  radarr:
+    <<: *common
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    volumes:
+      - /home/musca/Server/arr/radarr:/config
+      - /home/musca/Server/arr/data:/data
+    ports:
+      - "7878:7878"
+
+  qbittorrent:
+    <<: *common
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      <<: *env
+      WEBUI_PORT: 8080
+    volumes:
+      - /home/musca/Server/arr/qbittorrent:/config
+      - /home/musca/Server/arr/data/torrents:/data/torrents
+    ports:
+      - "8080:8080"
+      - "6881:6881"
+      - "6881:6881/udp"
+
+  seerr:
+    image: seerr/seerr:latest
+    container_name: seerr
+    init: true
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Bucharest}
+    volumes:
+      - /home/musca/Server/arr/seerr:/app/config
+    ports:
+      - "5055:5055"
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # to reach Jellyfin in the other stack
