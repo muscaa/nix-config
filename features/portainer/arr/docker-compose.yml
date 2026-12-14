@@ -46,6 +46,7 @@ services:
     container_name: seerr
     init: true
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-100}"
     environment:
       TZ: ${TZ:-Europe/Bucharest}
     volumes:
