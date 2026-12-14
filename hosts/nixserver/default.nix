@@ -18,7 +18,7 @@
   rig.system = "x86_64-linux";
   rig.user = "musca";
   rig.group = "users";
-  rig.path = "/home/musca/.config/nixos";
+  rig.path = "/home/musca/.config/nixserver";
 
   # users
   users.defaultUserShell = pkgs.zsh;
