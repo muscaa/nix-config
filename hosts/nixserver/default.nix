@@ -6,6 +6,7 @@
   ]
   ++ features [
     # system
+    "bigscreen"
 
     # tools
     "zsh"
