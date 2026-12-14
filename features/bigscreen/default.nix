@@ -40,6 +40,11 @@ in
   ];
   programs.firefox.enable = true;
 
+  programs.kdeconnect = {
+    enable = true;
+    package = pkgs.kdePackages.kdeconnect-kde;
+  };
+
   # Bigscreen's settings app manages Wi-Fi / Bluetooth through these
   # networking.networkmanager.enable = lib.mkDefault true;
   # hardware.bluetooth.enable = lib.mkDefault true;
