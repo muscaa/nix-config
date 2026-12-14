@@ -42,7 +42,6 @@ in
 
   programs.kdeconnect = {
     enable = true;
-    package = pkgs.kdePackages.kdeconnect-kde;
   };
 
   # Bigscreen's settings app manages Wi-Fi / Bluetooth through these
