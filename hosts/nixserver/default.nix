@@ -56,4 +56,10 @@
       };
     };
   };
+
+  # extra boot options
+  boot.loader.systemd-boot = {
+    enable = true;
+    edk2-uefi-shell.enable = true;
+  };
 }
