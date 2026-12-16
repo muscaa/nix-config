@@ -96,24 +96,24 @@ honor_restored_maximize = true                 # Honor restored maximized state
 
 [output.DP-1]
 enabled = true
-mode = "1920x1080@165"
+mode = "2560x1440@180"
 position = [0, 0]
 scale = 1
 transform = "normal"
 
 [output.DP-2]
 enabled = true
-mode = "2560x1440@180"
-position = [-2560, 0]
+mode = "1920x1080@165"
+position = [2560, -600]
 scale = 1
-transform = "normal"
+transform = "270"
 
-[output.HDMI-A-1]
-enabled = true
-mode = "1920x1080@60"
-position = [1920, -600]
-scale = 1
-transform = "90"
+# [output.HDMI-A-1]
+# enabled = true
+# mode = "1920x1080@60"
+# position = [1920, -600]
+# scale = 1
+# transform = "90"
 
 # ────────────────────────────── Workspaces ──────────────────────────────────
 # Choose global workspace behavior. Each output uses dynamic workspaces unless
