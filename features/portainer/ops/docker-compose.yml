@@ -1,0 +1,9 @@
+services:
+    whodb:
+        image: clidey/whodb:latest
+        container_name: whodb
+        restart: unless-stopped
+        ports:
+          - "8000:8080"
+        volumes:
+          - /home/musca/Server/ops/whodb:/db
