@@ -22,6 +22,6 @@
   '';
 
   boot.extraModprobeConfig = ''
-    options snd_usb_audio vid=0x2d99 pid=0xa137 quirk_flags=0x1
+    options snd_usb_audio vid=0x2d99 pid=0xa137 quirk_flags=0x3101
   '';
 }
