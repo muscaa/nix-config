@@ -47,6 +47,6 @@
 
   # --- Keep the M90's hardware volume at max whenever it connects ---
   services.udev.extraRules = ''
-    ACTION=="add", SUBSYSTEM=="sound", KERNEL=="controlC*", ATTRS{id}=="M90", RUN+="${pkgs.alsa-utils}/bin/amixer -c M90 set PCM 100% unmute"
+    ACTION=="add", SUBSYSTEM=="sound", KERNEL=="controlC*", ATTRS{id}=="M90", RUN+="${pkgs.alsa-utils}/bin/amixer -c M90 set PCM 100%% unmute"
   '';
 }
