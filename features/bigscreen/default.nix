@@ -84,14 +84,21 @@ in
   systemd.targets.hibernate.enable = false;
   systemd.targets.hybrid-sleep.enable = false;
 
-  services.pulseaudio.enable = false;
+  # Bluetooth
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+
+  # Audio: PipeWire with PulseAudio compatibility
+  services.pulseaudio.enable = false; # on NixOS older than 24.11: hardware.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    wireplumber.enable = true; # handles Bluetooth audio
   };
 
-  hardware.bluetooth.enable = true;
+  # Firmware, needed for audio on some Intel laptops from 2018 on
+  hardware.firmware = [ pkgs.sof-firmware ];
 }
