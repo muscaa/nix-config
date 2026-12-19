@@ -10,4 +10,4 @@ services:
     volumes:
       - /home/musca/Server/jellyfin/config:/config
       - /home/musca/Server/jellyfin/cache:/cache
-      - /home/musca/Server/jellyfin/media:/media
+      - /home/musca/Server/_media:/media
