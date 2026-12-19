@@ -20,4 +20,8 @@
     MatchUdevType=mouse
     AttrEventCode=-REL_WHEEL_HI_RES;-REL_HWHEEL_HI_RES;
   '';
+
+  boot.extraModprobeConfig = ''
+    options snd_usb_audio vid=0x2d99 pid=0xa137 quirk_flags=0x1
+  '';
 }
