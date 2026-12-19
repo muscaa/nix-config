@@ -37,7 +37,7 @@ services:
     container_name: radarr
     volumes:
       - /home/musca/Server/arr/radarr:/config
-      - /home/musca/Server/arr/_media:/data
+      - /home/musca/Server/_media:/data
     ports:
       - "7878:7878"
 
