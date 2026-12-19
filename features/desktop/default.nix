@@ -87,6 +87,17 @@
     ];
   };
 
+  services.pipewire.wireplumber.extraConfig."52-edifier-volume" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [ { "device.name" = "~alsa_card.usb-Jieli_Technology_EDIFIER_M90.*"; } ];
+        actions.update-props = {
+          "api.alsa.soft-mixer" = true;
+        };
+      }
+    ];
+  };
+
   # noctalia
   programs.noctalia = {
     enable = true;
