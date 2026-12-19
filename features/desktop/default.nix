@@ -53,6 +53,40 @@
     pulse.enable = true;
   };
 
+  services.pipewire.extraConfig.pipewire."10-hifi" = {
+    "context.properties" = {
+      "default.clock.rate" = 48000;
+      "default.clock.allowed-rates" = [
+        44100
+        48000
+        88200
+        96000
+      ];
+    };
+  };
+
+  services.pipewire.extraConfig.pipewire-pulse."10-resample" = {
+    "stream.properties" = {
+      "resample.quality" = 10;
+    };
+  };
+  services.pipewire.extraConfig.client."10-resample" = {
+    "stream.properties" = {
+      "resample.quality" = 10;
+    };
+  };
+
+  services.pipewire.wireplumber.extraConfig."51-edifier" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [ { "node.name" = "~alsa_output.usb-*"; } ]; # tighten using the name from `wpctl inspect <ID>`
+        actions.update-props = {
+          "session.suspend-timeout-seconds" = 0;
+        };
+      }
+    ];
+  };
+
   # noctalia
   programs.noctalia = {
     enable = true;
