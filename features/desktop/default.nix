@@ -53,51 +53,6 @@
     pulse.enable = true;
   };
 
-  services.pipewire.extraConfig.pipewire."10-hifi" = {
-    "context.properties" = {
-      "default.clock.rate" = 48000;
-      "default.clock.allowed-rates" = [
-        44100
-        48000
-        88200
-        96000
-      ];
-    };
-  };
-
-  services.pipewire.extraConfig.pipewire-pulse."10-resample" = {
-    "stream.properties" = {
-      "resample.quality" = 10;
-    };
-  };
-  services.pipewire.extraConfig.client."10-resample" = {
-    "stream.properties" = {
-      "resample.quality" = 10;
-    };
-  };
-
-  services.pipewire.wireplumber.extraConfig."51-edifier" = {
-    "monitor.alsa.rules" = [
-      {
-        matches = [ { "node.name" = "~alsa_output.usb-*"; } ]; # tighten using the name from `wpctl inspect <ID>`
-        actions.update-props = {
-          "session.suspend-timeout-seconds" = 0;
-        };
-      }
-    ];
-  };
-
-  services.pipewire.wireplumber.extraConfig."52-edifier-volume" = {
-    "monitor.alsa.rules" = [
-      {
-        matches = [ { "device.name" = "~alsa_card.usb-Jieli_Technology_EDIFIER_M90.*"; } ];
-        actions.update-props = {
-          "api.alsa.soft-mixer" = true;
-        };
-      }
-    ];
-  };
-
   # noctalia
   programs.noctalia = {
     enable = true;

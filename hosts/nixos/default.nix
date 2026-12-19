@@ -10,6 +10,7 @@
     "plymouth"
     "desktop"
     "nix-ld"
+    "edifier-m90"
 
     # tools
     "zsh"
