@@ -15,6 +15,7 @@
     "git"
 
     # apps
+    "jellyfin"
   ];
 
   rig.system = "x86_64-linux";
