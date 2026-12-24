@@ -17,6 +17,9 @@
 
     # image viewer
     loupe
+
+    # photo editor
+    krita
   ];
 
   # printing
