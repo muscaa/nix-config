@@ -6,7 +6,7 @@ services:
     ports:
       - "8096:8096"
     devices:
-      - /dev/dri:/dev/dri
+      - /dev/dri/renderD128:/dev/dri/renderD128
     volumes:
       - /home/musca/Server/jellyfin/config:/config
       - /home/musca/Server/jellyfin/cache:/cache
